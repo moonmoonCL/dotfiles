@@ -29,6 +29,9 @@
 | tmux | `Prefix + Ctrl + s` | 立即保存所有 session，供关闭后按项目恢复 |
 | tmux | `Prefix + Ctrl + r` | 从最新快照恢复整个 tmux server |
 | fish | `Ctrl + R` | fzf 搜索历史命令 |
+| fish | `theme` / `theme list` | 查看当前主题与可用主题 |
+| fish | `theme set <名>` | 切换主题（渲染全部工具，tmux 立即热加载） |
+| fish | `theme apply` | 改过主题定义后重新渲染 |
 | fish | `Ctrl + T` | fzf 搜索文件（fd 数据源 + bat 预览） |
 | fish | `z <名>` / `zi` | zoxide 跳目录 / 交互选目录 |
 | fish | `ll` | eza 列表（含 git 状态和图标） |

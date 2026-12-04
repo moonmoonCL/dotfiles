@@ -3,9 +3,9 @@ font-size = 15
 
 background-opacity = 1
 
-# 亮色主题：TokyoNight Day，与 tmux 状态栏、nvim 的 tokyonight day 同一套调色板
-# 单值 = 固定主题，不跟随 macOS 系统深浅色自动切换
-theme = TokyoNight Day
+# 颜色不写死：由 ~/.config/theme 单一来源渲染到 ~/.config/ghostty/theme.conf
+# ? 前缀 = 文件不存在时静默跳过（未跑过 install.sh 的新机器也能启动）
+config-file = ?theme.conf
 
 macos-option-as-alt = true
 

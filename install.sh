@@ -51,6 +51,7 @@ case "$OS" in
       prompts
       mise
       ssh
+      theme
     )
     ;;
   Linux)
@@ -65,6 +66,7 @@ case "$OS" in
       agent-rules
       prompts
       mise
+      theme
     )
     ;;
   *)
@@ -176,6 +178,10 @@ if [ "$DRY_RUN" = "1" ]; then
 fi
 
 echo ""
+echo "🎨 渲染主题（$(cat "$HOME/.config/theme/current")）"
+python3 "$HOME/.config/theme/render.py"
+
+echo ""
 echo "🔌 检查 TPM（Tmux Plugin Manager）"
 
 if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
@@ -207,6 +213,9 @@ fi
 
 echo ""
 echo "🎉 Dotfiles 安装完成"
+echo ""
+
+echo "换主题：theme list / theme set <name>（渲染全部工具；tmux 立即生效，终端与 nvim 重开生效）"
 echo ""
 
 echo "后续操作："

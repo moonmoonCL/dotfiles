@@ -2,6 +2,10 @@
 	email = 1441545405@qq.com
 	name = moonmoonCL
 
+# diff 主题跟随 ~/.config/theme 渲染出的 light/dark
+[include]
+	path = ~/.config/theme/generated/delta.gitconfig
+
 [core]
 	pager = delta
 
@@ -12,7 +16,6 @@
 	navigate = true
 	side-by-side = true
 	line-numbers = true
-	light = true
 
 [merge]
 	conflictstyle = zdiff3

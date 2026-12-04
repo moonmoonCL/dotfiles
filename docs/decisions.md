@@ -44,3 +44,13 @@
 - nvim：tokyonight `style = "day"`，保留原有透明化设置。
 - diff/语法高亮：delta 改 `--light`（同时在 `[delta]` 写 `light = true` 覆盖 `git add -p` 等交互式 diff），lazygit pager 同步；bat 固定 `BAT_THEME=OneHalfLight`——`--color=always` 输出到 fzf 预览管道时 `--theme=auto` 探测不到终端背景。
 - starship 时间戳由 `dimmed white` 换成 Day muted `#6172b0`，亮底上更可读。
+
+## 2026-12-04 主题收敛为单一来源（theme 包 + render.py）
+
+上一版全站换色的实现是 8 处手写颜色：改主题要同时动 Ghostty、kitty、tmux、nvim、gitconfig、lazygit、fish、starship，漏一处就会观感打架。改为单一来源：
+
+- 主题定义收进 `theme/.config/theme/themes/<name>.conf`（Ghostty 兼容 palette + `nvim-style`/`bat-theme`/`mode` 映射），`current` 一行指向当前主题。
+- `render.py` 按目录存在与否，把定义展开到各工具的 stow 目标目录：`ghostty/kitty/tmux` 的 `theme.conf`、`nvim/lua/theme/generated.lua`、`fish/conf.d/theme.fish`（`BAT_THEME`）、`theme/generated/delta.gitconfig`（`[delta] light/dark`）。生成物在仓库外，主配置只留 `config-file` / `include` / `source-file` 一行。
+- `theme set <name>` 一条命令完成切换、渲染、tmux 热加载与当前 shell 的 `BAT_THEME` 刷新；终端与 nvim 重开生效。
+- starship 改回 ANSI 色（`dimmed white`），自动跟随终端 palette；lazygit 不再传 `--light`，delta 的明暗从 gitconfig include 读取。
+- 新增 `theme` stow 包，已加入 `PACKAGES` 的 macOS/Linux 两个数组；`install.sh` 在 stow 后自动渲染一次。

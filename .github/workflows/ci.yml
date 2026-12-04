@@ -36,6 +36,19 @@ jobs:
       - name: install.sh (real stow on throwaway runner)
         run: ./install.sh
 
+      - name: theme renders on both platforms
+        run: |
+          test -f ~/.config/theme/generated/delta.gitconfig
+          test -f ~/.config/tmux/theme.conf
+          test -f ~/.config/nvim/lua/theme/generated.lua
+          test -f ~/.config/fish/conf.d/theme.fish
+          fish -c 'theme list' | grep -q tokyonight-day
+          if [ "$(uname)" = "Linux" ]; then
+            test -f ~/.config/kitty/theme.conf
+          else
+            test -f ~/.config/ghostty/theme.conf
+          fi
+
       - name: fish boots with stowed conf.d
         # 注：runner 上没有 mise/starship，config.fish 的 init 行会打 stderr 但不影响退出码；
         # 本步骤验证的是 conf.d 能加载、无致命错误。

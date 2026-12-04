@@ -1,4 +1,4 @@
 git:
   pagers:
     - colorArg: always
-      pager: delta --light --paging=never
+      pager: delta --paging=never

@@ -13,6 +13,7 @@ Personal macOS/Linux dotfiles managed with GNU Stow. Terminal-first stack: Ghost
 brew bundle                        # Install/update the toolchain from Brewfile
 brew bundle --file=Brewfile.macos  # macOS-only taps/casks (Ghostty, im-select, Nerd Font, ...)
 stow --no-folding -R <package>     # Restow a single package (run from repo root)
+theme set <name>                   # 切换主题并重新渲染全部工具（fish 函数）
 ```
 
 There is no build, lint, or test suite — verification is stowing and exercising the affected tool. CI (`.github/workflows/ci.yml`) runs a two-platform smoke gate (fish syntax, install.sh dry-run + real stow, fish boot, tmux config parse) on every push/PR.
@@ -35,6 +36,7 @@ Each stow package's internal tree **exactly mirrors its target layout under `$HO
 | `agent-rules` | `~/.config/agent-rules/`（agent 规则单一来源，见不变量 4） |
 | `prompts` | `~/.config/prompts/`（提示词模板，`pt` 选择并复制到粘贴板） |
 | `mise` | `~/.config/mise/config.toml.example`（仅示例，真实 config.toml 是机器状态，不 stow） |
+| `theme` | `~/.config/theme/`（主题单一来源 + `render.py`；生成物写到各工具目标目录，不入库） |
 | `ssh` | `~/.ssh/config`（仅 macOS） |
 | `keyd` | 不走 stow——`install.sh` 收尾时打印手动复制到 `/etc/keyd` 的命令（仅 Linux） |
 
@@ -45,6 +47,7 @@ Each stow package's internal tree **exactly mirrors its target layout under `$HO
 3. **Package trees must mirror `$HOME` layout.** XDG configs go under `foo/.config/foo/...`; a wrong internal path puts symlinks in the wrong place, and stow reports no semantic error.
 4. **Agent rules have a single source: `agent-rules/.config/agent-rules/`.** Globally-managed agent configs (outside this repo) import `comment-policy.md` from the stowed `~/.config/agent-rules/`. Edit rules only at the source.
 5. **Always `stow --no-folding`.** Without it, stow folds a not-yet-existing target directory into a single symlink into this repo, and the program's runtime data (sqlite, logs) lands inside the repo and pollutes git — this actually happened (see `docs/decisions.md`). This applies to `install.sh` and to manual restow alike.
+6. **Theme colors have one source: `theme/.config/theme/themes/*.conf`.** Tool configs only `config-file` / `include` / `source-file` the rendered fragments. Never hardcode colors in the terminal/tmux/nvim configs, and never hand-edit generated files (`~/.config/{ghostty,kitty,tmux}/theme.conf`, `~/.config/nvim/lua/theme/generated.lua`, `~/.config/fish/conf.d/theme.fish`, `~/.config/theme/generated/delta.gitconfig`). Switch with `theme set <name>` or edit `theme/.config/theme/current`, then `theme apply`.
 
 ## Docs map
 

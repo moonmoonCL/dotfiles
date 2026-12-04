@@ -32,7 +32,7 @@ macOS 与 Linux 的差异集中在三处，其余全部共享：
 | 改键 | Karabiner（Caps 双角色、右 Cmd 方向键） | keyd（同样的键位，配置在 `keyd/`，不走 stow） |
 | 输入法 | im-select（Ctrl 单击切英文） | 系统输入法（GNOME ibus / fcitx5 均可），中英切换 Ctrl+Space；nvim 内自动切换为可选插件 |
 
-共享的跨平台件：fish + 全部 conf.d/自定义函数（`ts`/`wt`/`tipsy`/`yy`/`pt`）、prompts 提示词模板（`pt <名字>` 复制到剪贴板）、tmux（免前缀 M-1..7、IDE 布局、resurrect/continuum 持久化、bell 监控）、LazyVim、lazygit、yazi。
+共享的跨平台件：fish + 全部 conf.d/自定义函数（`ts`/`wt`/`tipsy`/`yy`/`pt`）、prompts 提示词模板（`pt <名字>` 复制到剪贴板）、tmux（免前缀 M-1..7、IDE 布局、resurrect/continuum 持久化、bell 监控）、LazyVim、lazygit、yazi。主题也共享：颜色只在 `theme/` 包定义一次，由渲染器下发给 Ghostty/kitty/tmux/nvim/fish/delta。
 
 ## 安装（新机器）
 
@@ -51,7 +51,7 @@ brew bundle --file=Brewfile.macos   # 仅 macOS
 ./install.sh
 ```
 
-`install.sh` 按 `uname` 自动选包（mac：ghostty+karabiner+ssh；Linux：kitty），并安装 TPM。
+`install.sh` 按 `uname` 自动选包（mac：ghostty+karabiner+ssh；Linux：kitty），安装 TPM，并在最后按 `theme/.config/theme/current` 渲染主题。
 
 后续手动步骤：
 
@@ -65,6 +65,18 @@ brew bundle --file=Brewfile.macos   # 仅 macOS
 2. **密钥**：`cp ~/.config/fish/conf.d/secrets.fish.example ~/.config/fish/conf.d/secrets.fish` 后填入 API key（gitignore 保护，不入库）。Claude Code 的渠道与 `~/.claude/settings.json` 由 ccswitch 管理，不走 stow。
 3. **收尾**：重启终端 → tmux 内 `Ctrl+a` `Shift+i` 装 tmux 插件 → 打开 nvim 等 LazyVim 装插件。
    仅 Linux：keyd 改键与字体的具体命令在 `./install.sh` 结束时打印；输入法用系统自带（GNOME 设置里配 libpinyin 或装 fcitx5）。
+
+## 换主题
+
+颜色只有一个来源：`theme/.config/theme/themes/<name>.conf`（Ghostty 兼容 palette + nvim/bat/delta 映射），`current` 指向当前主题。
+
+```bash
+theme                     # 看当前主题与可用列表
+theme set <name>          # 切换并渲染全部工具（tmux 立即热加载）
+theme apply               # 改了主题定义后重新渲染
+```
+
+渲染器把定义展开到各工具的 stow 目标目录（`ghostty/kitty/tmux` 的 `theme.conf`、`nvim/lua/theme/generated.lua`、`fish/conf.d/theme.fish`、`theme/generated/delta.gitconfig`），生成物不入库。加新主题只需在 `theme/.config/theme/themes/` 放一份同格式的定义。
 
 ## 多机协同
 
@@ -81,5 +93,6 @@ brew bundle --file=Brewfile.macos   # 仅 macOS
 | [WORKFLOW.md](WORKFLOW.md) | 从开工到收尾的完整实战演练 |
 | [docs/stow-and-install.md](docs/stow-and-install.md) | Stow 模型、install.sh 内部行为与维护的坑 |
 | [docs/terminal-integration.md](docs/terminal-integration.md) | 终端各组件跨层咬合关系（改键位前必读） |
+| [theme/.config/theme/README.md](theme/.config/theme/README.md) | 主题单一来源、切换与新增主题 |
 | [docs/decisions.md](docs/decisions.md) | 带日期的决策记录 |
 | [agent-rules/](agent-rules/) | agent 通用规则单一来源（外部全局 agent 配置引用） |
