@@ -12,6 +12,7 @@
 	navigate = true
 	side-by-side = true
 	line-numbers = true
+	light = true
 
 [merge]
 	conflictstyle = zdiff3

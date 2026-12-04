@@ -34,3 +34,13 @@
 - 移除 `claude/`、`codex/`、`opencode/` stow 包：全局 agent 配置（`~/.claude/CLAUDE.md` 等）在别处统一管理，本仓库不再负责分发入口文件；但 `agent-rules/` 包保留——外部全局配置 `@import` 了它 stow 出的 `~/.config/agent-rules/comment-policy.md`，是唯一仍被外部引用的仓库内容。
 - 移除 `agent-notify/` 包（`~/.local/bin/agent-notify`）：桌面通知的接线在机器本地的 agent hook（ccswitch 管理），脚本在本仓库无调用方；终端内的 tmux 黄名兜底不受影响。
 - 拉取后的一次性迁移自动化为 `scripts/cleanup-removed-packages.sh`（install.sh 非 dry-run 时自动调用）：清理四个包遗留的悬空软链。只删「软链 + 已悬空 + 指向已删包路径」的链接，外部管理写入的真实文件与有效软链不受影响；幂等可重跑，两台机器都迁移完成后可删。
+
+## 2026-12-04 全站切换亮色主题（TokyoNight Day）
+
+整套终端栈原先都是暗色（Ghostty 默认背景 + tmux 手写 Tokyo Night Night 调色板 + tokyonight 默认 night 变体 + delta --dark）。按要求统一换成亮色，且选 TokyoNight Day 而非各家默认浅色主题，避免终端背景、tmux 状态栏、nvim 高亮出三套观感。
+
+- 终端：ghostty 用内置 `theme = TokyoNight Day`（单值 = 固定亮色，不跟随 macOS 深浅色）；kitty 直接写同一套调色板，不依赖 `kitty +kitten themes` 生成的外部文件。
+- tmux：状态栏从 Night 调色板换成 Day（`#3760bf` 前景、`#2e7de9` 强调、`#d0d5e3` 选中块），`bg=default` 继续透出终端背景；pane 边框从中灰 `colour240` 换成 `#a1a6c5`。
+- nvim：tokyonight `style = "day"`，保留原有透明化设置。
+- diff/语法高亮：delta 改 `--light`（同时在 `[delta]` 写 `light = true` 覆盖 `git add -p` 等交互式 diff），lazygit pager 同步；bat 固定 `BAT_THEME=OneHalfLight`——`--color=always` 输出到 fzf 预览管道时 `--theme=auto` 探测不到终端背景。
+- starship 时间戳由 `dimmed white` 换成 Day muted `#6172b0`，亮底上更可读。

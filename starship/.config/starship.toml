@@ -30,4 +30,4 @@ format = "[$symbol$status]($style) "
 disabled = false
 format = "[$time]($style)"
 time_format = "%H:%M"
-style = "dimmed white"
+style = "dimmed #6172b0"
