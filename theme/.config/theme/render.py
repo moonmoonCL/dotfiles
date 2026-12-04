@@ -100,19 +100,21 @@ def render_kitty(meta: dict[str, str], palette: dict[int, str]) -> str:
 
 def render_tmux(meta: dict[str, str], palette: dict[int, str]) -> str:
     bg, fg = meta["background"], meta["foreground"]
-    accent = palette[4]
-    yellow = palette[3]
-    muted = palette[7]
+    accent = meta.get("tmux-accent", palette[4])
+    yellow = meta.get("tmux-yellow", palette[3])
+    muted = meta.get("tmux-muted", palette[7])
     selected = meta.get("tmux-selected", palette[8])
-    pane = palette[8]
+    pane = meta.get("tmux-pane", palette[8])
+    # PREFIX / 响铃块是黄底：亮色主题用深色前景字，暗色主题用深色背景字
+    highlight_fg = meta.get("tmux-highlight-fg", fg if meta["mode"] == "light" else bg)
 
     lines = [
         "# 由 ~/.config/theme/render.py 生成，勿手改；改主题请编辑 ~/.config/theme/",
         f'set -g status-style "bg=default,fg={fg}"',
         f'set -g status-left "#[fg={accent},bg=default]#[fg={bg},bg={accent},bold] #S #[fg={accent},bg=default]#[default] "',
-        f'set -g status-right "#{{?client_prefix,#[fg={bg}#,bg={yellow}#,bold] PREFIX #[default] ,}}#[fg={muted}]%m-%d #[fg={fg},bold]%H:%M "',
+        f'set -g status-right "#{{?client_prefix,#[fg={highlight_fg}#,bg={yellow}#,bold] PREFIX #[default] ,}}#[fg={muted}]%m-%d #[fg={fg},bold]%H:%M "',
         f'set -g message-style "fg={accent},bg={selected}"',
-        f'setw -g window-status-format "#{{?window_bell_flag,#[fg={bg}#,bg={yellow}#,bold] #I #W ,#[fg={muted}] #I #W }}"',
+        f'setw -g window-status-format "#{{?window_bell_flag,#[fg={highlight_fg}#,bg={yellow}#,bold] #I #W ,#[fg={muted}] #I #W }}"',
         f'setw -g window-status-current-format "#[fg={selected},bg=default]#[fg={accent},bg={selected},bold]#I #W#[fg={selected},bg=default]#[default]"',
         f"set -g pane-border-style fg={pane}",
     ]
@@ -156,13 +158,20 @@ def write_if_changed(path: Path, content: str) -> bool:
 
 
 def main() -> None:
-    current_file = THEME_DIR / "current"
-    if not current_file.exists():
-        die(f"找不到 {current_file}")
+    # --theme 只临时渲染指定主题，不改写 current（便于测试/预览）
+    name = None
+    if len(sys.argv) == 3 and sys.argv[1] == "--theme":
+        name = sys.argv[2]
+    elif len(sys.argv) != 1:
+        die("用法：render.py [--theme <name>]")
 
-    name = current_file.read_text(encoding="utf-8").strip()
-    if not name:
-        die(f"{current_file} 为空")
+    current_file = THEME_DIR / "current"
+    if name is None:
+        if not current_file.exists():
+            die(f"找不到 {current_file}")
+        name = current_file.read_text(encoding="utf-8").strip()
+        if not name:
+            die(f"{current_file} 为空")
 
     theme_file = THEME_DIR / "themes" / f"{name}.conf"
     if not theme_file.exists():

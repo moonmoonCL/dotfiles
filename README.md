@@ -78,6 +78,8 @@ theme apply               # 改了主题定义后重新渲染
 
 渲染器把定义展开到各工具的 stow 目标目录（`ghostty/kitty/tmux` 的 `theme.conf`、`nvim/lua/theme/generated.lua`、`fish/conf.d/theme.fish`、`theme/generated/delta.gitconfig`），生成物不入库。加新主题只需在 `theme/.config/theme/themes/` 放一份同格式的定义。
 
+内置可选：`github-light-default`、`catppuccin-latte`、`ayu-light`、`solarized-light`、`gruvbox-light`、`atom-one-light`、`rose-pine-dawn`、`everforest-light-med`、`tokyonight-day`（当前）、`tokyonight-night`。
+
 ## 多机协同
 
 - **单仓库单历史**：`main` 为稳定线（mac 在用），`linux` 分支承载 Linux 侧改造，试运行稳定后经 PR 合入 `main`。

@@ -54,3 +54,12 @@
 - `theme set <name>` 一条命令完成切换、渲染、tmux 热加载与当前 shell 的 `BAT_THEME` 刷新；终端与 nvim 重开生效。
 - starship 改回 ANSI 色（`dimmed white`），自动跟随终端 palette；lazygit 不再传 `--light`，delta 的明暗从 gitconfig include 读取。
 - 新增 `theme` stow 包，已加入 `PACKAGES` 的 macOS/Linux 两个数组；`install.sh` 在 stow 后自动渲染一次。
+
+## 2026-12-04 扩充亮色主题库（8 个主流方案）
+
+按「最流行」补齐亮色主题定义：GitHub Light Default、Catppuccin Latte、Ayu Light、Solarized Light、Gruvbox Light、Atom One Light、Rosé Pine Dawn、Everforest Light Med，加原有 TokyoNight Day/Night 共 10 套。
+
+- 主题定义支持 tmux 覆盖键（`tmux-accent`/`tmux-yellow`/`tmux-muted`/`tmux-pane`/`tmux-highlight-fg`/`tmux-selected`）。Solarized、Ayu 等主题的 ANSI 7/8 是浅色，不能直接当状态栏次要文字/边框色，必须能单独指定。
+- 亮色主题的黄底高亮块改用深色文字（`tmux-highlight-fg`），否则白字压在 `#df8e1d` 一类浅黄上对比不足。
+- nvim 端不跟随每个主题装独立 colorscheme：所有亮色统一 `nvim-style = day`（tokyonight），靠透明背景透出终端底色。取舍是避免为 8 套主题引入 8 个插件；终端/tmux/bat/delta 仍然精确跟随。
+- `render.py` 增加 `--theme <name>` 预览参数，不改写 `current`，便于批量验证。

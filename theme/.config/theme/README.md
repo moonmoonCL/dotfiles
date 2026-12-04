@@ -9,9 +9,36 @@ theme/.config/theme/
 ├── current                  # 当前主题名（一行）
 ├── render.py                # 渲染器：把主题展开成各工具片段
 └── themes/
-    ├── tokyonight-day.conf  # 亮色
-    └── tokyonight-night.conf
+    ├── tokyonight-day.conf
+    ├── tokyonight-night.conf
+    ├── github-light-default.conf
+    ├── catppuccin-latte.conf
+    ├── ayu-light.conf
+    ├── solarized-light.conf
+    ├── gruvbox-light.conf
+    ├── atom-one-light.conf
+    ├── rose-pine-dawn.conf
+    └── everforest-light-med.conf
 ```
+
+## 内置主题
+
+`theme list` 会按文件名列出。选的都是主流亮色方案；`tokyonight-night` 留作一键切回暗色。
+
+| 名称 | 风格 | bat 映射 |
+|---|---|---|
+| `github-light-default` | GitHub 网页同款，最稳（安装量最大） | `GitHub` |
+| `catppuccin-latte` | 柔和粉彩，社区热度最高 | `OneHalfLight` |
+| `ayu-light` | 暖色低对比，长时间看不累 | `OneHalfLight` |
+| `solarized-light` | 经典低对比，偏暖米色 | `Solarized (light)` |
+| `gruvbox-light` | 暖色复古 | `gruvbox-light` |
+| `atom-one-light` | Atom One 经典浅色 | `OneHalfLight` |
+| `rose-pine-dawn` | 玫瑰灰调，柔和 | `OneHalfLight` |
+| `everforest-light-med` | 护眼绿调，中等对比 | `OneHalfLight` |
+| `tokyonight-day` | TokyoNight 浅色（默认） | `OneHalfLight` |
+| `tokyonight-night` | TokyoNight 暗色 | `Monokai Extended` |
+
+**nvim 取舍**：终端 / tmux / bat / delta 会精确跟随所选主题；nvim 端统一用 tokyonight 的 `day`/`night`（定义里的 `nvim-style`），因为为每个主题装一个 colorscheme 插件会让启动和配置变重。nvim 背景是透明的，会透出终端背景，所以观感仍然一致，只是语法色不完全同源。
 
 ## 切换
 
@@ -35,6 +62,11 @@ mode = light              # light | dark，驱动 delta 与 nvim 的 light/dark
 nvim-style = day          # tokyonight 的 style：day | night | storm | moon
 bat-theme = OneHalfLight  # bat 内置主题名（bat --list-themes）
 tmux-selected = #d0d5e3   # 可选：tmux 窗口选中块背景
+tmux-highlight-fg = #1a1b26  # 可选：PREFIX/响铃块（黄底）的文字色
+tmux-accent = #2e7de9     # 可选：session/窗口强调色，默认 palette[4]
+tmux-yellow = #8c6c3e     # 可选：PREFIX/响铃块背景，默认 palette[3]
+tmux-muted = #6172b0      # 可选：日期等次要文字，默认 palette[7]
+tmux-pane = #a1a6c5       # 可选：非活动 pane 边框，默认 palette[8]
 
 background = #e1e2e7
 foreground = #3760bf
@@ -62,4 +94,4 @@ palette 与 Ghostty 主题文件格式兼容：可以直接把 `ghostty +list-th
 | `~/.config/fish/conf.d/theme.fish` | fish 自动加载（`BAT_THEME`） |
 | `~/.config/theme/generated/delta.gitconfig` | `~/.gitconfig` 的 `[include]` |
 
-不要手改这些文件，改定义后跑 `theme apply`。
+不要手改这些文件，改定义后跑 `theme apply`。临时预览某个主题而不改 `current`：`python3 ~/.config/theme/render.py --theme <name>`（记得再跑一次 `theme apply` 恢复）。

@@ -5,7 +5,7 @@ Ghostty（macOS）/ kitty（Linux）、tmux、fish、Neovim、Karabiner（macOS�
 ## Ghostty（macOS）/ kitty（Linux）
 
 - 字体 JetBrainsMono Nerd Font 15，copy-on-select；kitty 半透明（opacity 0.92），ghostty 当前不透明（opacity = 1）——两份配置除 opacity 外逐项平移。
-- 主题由 `theme/` 包单一来源渲染：颜色只写在 `theme/.config/theme/themes/<name>.conf`，`render.py` 展开到 Ghostty/kitty 的 `theme.conf`。不要在终端配置里硬编码色值，换主题用 `theme set <name>`。
+- 主题由 `theme/` 包单一来源渲染：颜色只写在 `theme/.config/theme/themes/<name>.conf`，`render.py` 展开到 Ghostty/kitty 的 `theme.conf`。不要在终端配置里硬编码色值，换主题用 `theme set <name>`。内置 GitHub Light、Catppuccin Latte、Ayu、Solarized、Gruvbox、One Light、Rosé Pine Dawn、Everforest Light 等亮色主题。
 - `macos-option-as-alt = true`：让 Option 发送 Alt/Meta——这是 tmux `M-1..M-7` 免前缀窗口切换能工作的前提。改掉此项会静默废掉 tmux 的免前缀窗口切换。
 - shell-integration 指向 fish，与 tmux 一起保证两层都是 fish。tmux 不再写死 `default-shell` 路径，用 chsh 后的登录 shell。
 
